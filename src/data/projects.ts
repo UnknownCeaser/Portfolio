@@ -28,6 +28,13 @@ export const featuredProjects: PortfolioProject[] = [
       "Multi-tenant generation jobs, queues, and object storage",
       "Embedded canvas and governed design-system runtime",
     ],
+    links: [
+      {
+        label: "View source",
+        href: "https://github.com/UnknownCeaser/ASA-UI-UX",
+        kind: "github",
+      },
+    ],
     tone: "gold",
   },
   {
