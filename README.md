@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bukola Oludiran — Product Engineering Portfolio
 
-## Getting Started
+A recruiter-focused portfolio presenting selected product work, client delivery, and experimental
+systems by Bukola Oludiran, a full-stack product engineer.
 
-First, run the development server:
+## Portfolio structure
+
+- **Featured products** — ASA and Complyflow
+- **Client work** — Ayoé Event House, AKILI, and HomeAPP
+- **Experimental systems** — Regulated Retrieval Cascade, GraphReact Rust, and Foundry
+
+Projects are labeled by maturity so shipped work, active development, rebuilding efforts, and
+private R&D are not presented as equivalent. Source links appear only where a repository has been
+intentionally prepared for public review.
+
+## Technical overview
+
+- Next.js 16 App Router
+- React 19 and TypeScript
+- Tailwind CSS 4
+- Server-rendered project data with small client-side motion components
+- Responsive layouts and reduced-motion support
+- Illustrated poster fallback for the optional local scroll-scrub video
+
+## Local development
+
+Requirements:
+
+- Node.js 20 or newer
+- npm
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Production validation:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-## Learn More
+The large motion-background MP4 is intentionally excluded from the public repository. The tracked
+poster provides the production fallback, so the site remains visually complete without it.
 
-To learn more about Next.js, take a look at the following resources:
+## Key files
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app/page.tsx` — homepage and product-engineering narrative
+- `src/app/projects/page.tsx` — complete selected-work page
+- `src/data/projects.ts` — project descriptions, maturity labels, and links
+- `src/components/ProjectCard.tsx` — reusable project presentation
+- `src/components/VideoBackdrop.tsx` — optional scroll-linked motion background
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contact
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- GitHub: [UnknownCeaser](https://github.com/UnknownCeaser)
+- Email: [sayhitojayjay@gmail.com](mailto:sayhitojayjay@gmail.com)
