@@ -42,6 +42,13 @@ export const featuredProjects: PortfolioProject[] = [
       "Topology management and policy-aware graph construction",
       "Operator dashboard for violations and system state",
     ],
+    links: [
+      {
+        label: "View source",
+        href: "https://github.com/UnknownCeaser/Complyflow",
+        kind: "github",
+      },
+    ],
     tone: "green",
   },
 ];
@@ -138,6 +145,13 @@ export const labProjects: PortfolioProject[] = [
       "Deterministic architecture-to-DAG compilation",
       "Doer/tester dyads with executable oracles",
       "Supervision-driven subtree re-architecture",
+    ],
+    links: [
+      {
+        label: "View source",
+        href: "https://github.com/UnknownCeaser/Foundry",
+        kind: "github",
+      },
     ],
     tone: "green",
   },
