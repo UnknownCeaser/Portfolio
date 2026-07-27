@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens ported from stitch_sunlit_ghibli_motion_portfolio/solstice_meadow/DESIGN.md.
+ * --font-sans / --font-serif override Tailwind's built-ins so the existing
+ * `font-sans` (default body copy) and `font-serif` (headlines) utilities
+ * just work without inventing new class names.
+ */
+@theme {
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-literata), ui-serif, Georgia, serif;
+
+  --color-surface: #fdf9f0;
+  --color-surface-dim: #dddad1;
+  --color-surface-bright: #fdf9f0;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f7f3ea;
+  --color-surface-container: #f1eee5;
+  --color-surface-container-high: #ece8df;
+  --color-surface-container-highest: #e6e2d9;
+  --color-surface-variant: #e6e2d9;
+  --color-on-surface: #1c1c17;
+  --color-on-surface-variant: #4e4634;
+  --color-inverse-surface: #31312b;
+  --color-inverse-on-surface: #f4f0e7;
+  --color-outline: #807662;
+  --color-outline-variant: #d2c5ae;
+
+  --color-primary: #775a00;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #f9c846;
+  --color-on-primary-container: #6e5400;
+  --color-primary-fixed: #ffdf97;
+  --color-primary-fixed-dim: #f0c03f;
+  --color-on-primary-fixed: #251a00;
+  --color-on-primary-fixed-variant: #5a4400;
+  --color-inverse-primary: #f0c03f;
+
+  --color-secondary: #4a6549;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #ccebc7;
+  --color-on-secondary-container: #506b4f;
+  --color-secondary-fixed: #ccebc7;
+  --color-secondary-fixed-dim: #b0cfad;
+  --color-on-secondary-fixed: #07200b;
+  --color-on-secondary-fixed-variant: #334d33;
+
+  --color-tertiary: #0c6780;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #91d8f5;
+  --color-on-tertiary-container: #005f78;
+  --color-tertiary-fixed: #baeaff;
+  --color-tertiary-fixed-dim: #89d0ed;
+  --color-on-tertiary-fixed: #001f29;
+  --color-on-tertiary-fixed-variant: #004d62;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-background: #fdf9f0;
+  --color-on-background: #1c1c17;
+
+  /* Semantic type sizes (line-height paired per Tailwind v4 convention;
+     weight/tracking are applied as separate utilities where needed). */
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 1.2;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 1.3;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.6;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.6;
+  --text-label-sm: 13px;
+  --text-label-sm--line-height: 1.2;
+
+  --spacing-gutter: 24px;
+  --spacing-margin-mobile: 16px;
+  --spacing-margin-desktop: 48px;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(#d2c5ae 0.5px, transparent 0.5px),
+    radial-gradient(#d2c5ae 0.5px, var(--color-surface) 0.5px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+.paper-texture {
+  position: relative;
+}
+.paper-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.collage-card {
+  transform: rotate(var(--rotation, 0deg));
+  transition:
+    transform 0.3s ease,
+    translate 0.3s ease;
+}
+.collage-card:hover {
+  --rotation: 0deg !important;
+  transform: translateY(-4px) scale(1.02);
+  z-index: 20;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+.stamp-edge {
+  mask-image: radial-gradient(circle at 10px 10px, transparent 10px, white 10px);
+  mask-size: 20px 20px;
+  mask-repeat: repeat;
+}
+
+.hand-drawn-border {
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+#video-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--color-inverse-surface);
+  background-image: url("/videos/man-typing-poster.jpg");
+  background-position: center;
+  background-size: cover;
+  pointer-events: none;
+}
+
+#fantasy-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .animate-bounce {
+    animation: none !important;
+  }
+}
